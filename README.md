@@ -6,9 +6,18 @@
 
 Bounty: https://make.fun/bounty/u-geanvitor1-houseplant-s-one-line-complaint-comedy-754b836d
 
-## Why this one
+> day 7 without water: i've downgraded from houseplant to haunted salad - water me, or tell your guests i'm modern art.
 
-Text-message shape, lowercase and deadpan: the week of neglect is in the first three words, the plant demotes itself from houseplant to haunted salad, and the punchline hands the owner a choice - water it, or lie to guests about modern art. Specific voice and a surprise ending instead of a generic thirst pun.
+## Why this line
+
+- "day 7" dates the neglect in the first three words — this is a
+  grievance with a paper trail, not a generic thirst pun.
+- The self-demotion to "haunted salad" gives the plant a wounded,
+  specific voice and one unforgettable image.
+- The punchline is a choice, not a plea: water me, or commit to the lie
+  in front of your guests. Quiet menace beats begging.
+- Lowercase text-message shape keeps it deadpan and readable in one
+  breath, 118 characters including the newline.
 
 ## Running
 
@@ -16,4 +25,6 @@ Text-message shape, lowercase and deadpan: the week of neglect is in the first t
 python3 main.py
 ```
 
-Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`), asserting one line inside the 1-160 character gate including the trailing newline. Python 3 standard library only.
+Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`),
+asserting one lowercase ASCII line inside the 160-character gate.
+Python 3 standard library only.

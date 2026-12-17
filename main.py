@@ -1,27 +1,45 @@
-"""Haunted Salad - a houseplant's one-line complaint.
+#!/usr/bin/env python3
+"""Haunted Salad — a houseplant's one-line complaint, written to entry.txt.
 
-Edge: a specific plant voice in text-message shape. The week of neglect
-lands in 'day 7', the self-demotion to 'haunted salad' is the image,
-and 'tell your guests i'm modern art' is the surprise punchline -
-wounded dignity plus quiet menace, no generic thirst pun."""
+The line is built as a text message from the plant itself. Three beats
+do the work: the neglect is dated ("day 7"), the plant demotes itself
+from houseplant to haunted salad, and the punchline offers the owner a
+choice between watering it and lying to guests about modern art. Lower
+case throughout, because dignity has already left the pot.
+"""
 
 import os
 from pathlib import Path
 
-GATE_MIN_CHARS = 1
+# Bounty gate: entry.txt is one line of UTF-8 text, 1 to 160 characters
+# including the trailing newline.
 GATE_MAX_CHARS = 160
 
-LINE = """day 7 without water: i've downgraded from houseplant to haunted salad - water me, or tell your guests i'm modern art."""
+OPENING = "day 7 without water: i've downgraded from houseplant to haunted salad"
+PUNCHLINE = "water me, or tell your guests i'm modern art."
+COMPLAINT = f"{OPENING} - {PUNCHLINE}"
+
+
+def build_entry_text() -> str:
+    """Return the complaint with its single trailing newline."""
+    return COMPLAINT + "\n"
+
+
+def check_gate(payload: str) -> None:
+    """Refuse to write a line that would miss the bounty gate."""
+    assert payload.count("\n") == 1 and payload.endswith("\n"), "one line only"
+    assert payload.isascii(), "plain ASCII, no smart punctuation"
+    assert COMPLAINT == COMPLAINT.lower(), "the plant has given up on capitals"
+    assert "haunted salad" in COMPLAINT, "the demotion is the image; keep it"
+    assert 1 <= len(payload) <= GATE_MAX_CHARS, (
+        f"entry.txt would be {len(payload)} chars, gate is {GATE_MAX_CHARS}"
+    )
 
 
 def deliver() -> Path:
-    """Write the entry to $MAKEFUN_OUTPUT_DIR/entry.txt and return the path."""
-    payload = LINE + "\n"
-    assert "\n" not in LINE, "entry must stay on one line"
-    assert GATE_MIN_CHARS <= len(payload) <= GATE_MAX_CHARS, (
-        f"entry.txt would be {len(payload)} chars, "
-        f"gate is {GATE_MIN_CHARS}-{GATE_MAX_CHARS}"
-    )
+    """Write the complaint to $MAKEFUN_OUTPUT_DIR/entry.txt, return the path."""
+    payload = build_entry_text()
+    check_gate(payload)
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
@@ -31,5 +49,4 @@ def deliver() -> Path:
 
 if __name__ == "__main__":
     written = deliver()
-    print(f"Wrote {written} ({len(LINE) + 1} chars incl. newline, "
-          f"gate {GATE_MIN_CHARS}-{GATE_MAX_CHARS})")
+    print(f"Wrote {written} ({len(build_entry_text())} chars, gate {GATE_MAX_CHARS})")
